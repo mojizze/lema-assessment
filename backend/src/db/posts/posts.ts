@@ -1,5 +1,5 @@
 import { connection } from "../connection";
-import { selectPostsTemplate } from "./query-tamplates";
+import { selectPostsTemplate, deletePostTemplate } from "./query-tamplates";
 import { Post } from "./types";
 
 export const getPosts = (userId: string): Promise<Post[]> =>
@@ -9,5 +9,15 @@ export const getPosts = (userId: string): Promise<Post[]> =>
         reject(error);
       }
       resolve(results as Post[]);
+    });
+  });
+
+export const deletePost = (id: string): Promise<void> =>
+  new Promise((resolve, reject) => {
+    connection.run(deletePostTemplate, [id], (error) => {
+      if (error) {
+        reject(error);
+      }
+      resolve();
     });
   });
