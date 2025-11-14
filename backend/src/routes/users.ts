@@ -6,7 +6,7 @@ const router = Router();
 
 router.get("/", async (req: Request, res: Response) => {
   try {
-    const pageNumber = Number(req.query.pageNumber) || 0;
+    const pageNumber = Number(req.query.pageNumber) || 1;
     const pageSize = Number(req.query.pageSize) || 4;
 
     // Validate pagination parameters
@@ -17,8 +17,8 @@ router.get("/", async (req: Request, res: Response) => {
       return;
     }
 
-    if (pageNumber < 0) {
-      res.status(400).send({ error: "Page number must be non-negative" });
+    if (pageNumber < 1) {
+      res.status(400).send({ error: "Page number must be at least 1" });
       return;
     }
 
@@ -27,7 +27,11 @@ router.get("/", async (req: Request, res: Response) => {
       return;
     }
 
-    const users = await getUsers(pageNumber, pageSize);
+    // Fetch users and total count
+    const [users, total] = await Promise.all([
+      getUsers(pageNumber - 1, pageSize), // Convert to 0-based index for database
+      getUsersCount(),
+    ]);
 
     // Ensure addresses are properly formatted (handle null values)
     const formattedUsers = users.map((user) => ({
@@ -35,7 +39,17 @@ router.get("/", async (req: Request, res: Response) => {
       address: user.address || "N/A",
     }));
 
-    res.send(formattedUsers);
+    // Calculate total pages
+    const totalPages = Math.ceil(total / pageSize);
+
+    // Return paginated response
+    res.send({
+      users: formattedUsers,
+      total,
+      pageNumber,
+      pageSize,
+      totalPages,
+    });
   } catch (error) {
     console.error("Error fetching users:", error);
     res.status(500).send({ error: "Failed to fetch users" });
