@@ -5,13 +5,25 @@ import { getUserById } from "../db/users/users";
 const router = Router();
 
 router.get("/", async (req: Request, res: Response) => {
-  const userId = req.query.userId?.toString();
-  if (!userId) {
-    res.status(400).send({ error: "userId is required" });
-    return;
+  try {
+    const userId = req.query.userId?.toString();
+
+    if (!userId) {
+      res.status(400).send({ error: "userId is required" });
+      return;
+    }
+
+    if (typeof userId !== "string" || userId.trim().length === 0) {
+      res.status(400).send({ error: "userId must be a non-empty string" });
+      return;
+    }
+
+    const posts = await getPosts(userId);
+    res.send(posts);
+  } catch (error) {
+    console.error("Error fetching posts:", error);
+    res.status(500).send({ error: "Failed to fetch posts" });
   }
-  const posts = await getPosts(userId);
-  res.send(posts);
 });
 
 router.post("/", async (req: Request, res: Response) => {
@@ -57,14 +69,21 @@ router.post("/", async (req: Request, res: Response) => {
     const newPost = await createPost(userId, title.trim(), body.trim());
     res.status(201).send(newPost);
   } catch (error) {
+    console.error("Error creating post:", error);
     res.status(500).send({ error: "Failed to create post" });
   }
 });
 
 router.delete("/:id", async (req: Request, res: Response) => {
   const id = req.params.id;
+
   if (!id) {
     res.status(400).send({ error: "Post ID is required" });
+    return;
+  }
+
+  if (typeof id !== "string" || id.trim().length === 0) {
+    res.status(400).send({ error: "Post ID must be a non-empty string" });
     return;
   }
 
@@ -72,6 +91,7 @@ router.delete("/:id", async (req: Request, res: Response) => {
     await deletePost(id);
     res.status(200).send({ message: "Post deleted successfully" });
   } catch (error) {
+    console.error("Error deleting post:", error);
     res.status(500).send({ error: "Failed to delete post" });
   }
 });

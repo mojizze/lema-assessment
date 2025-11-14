@@ -1,10 +1,7 @@
 export const selectUsersTemplate = `
 SELECT
   users.*,
-  addresses.street,
-  addresses.city,
-  addresses.state,
-  addresses.zipcode
+  (addresses.street || ', ' || addresses.city || ', ' || addresses.state || ', ' || addresses.zipcode) AS address
 FROM users
 LEFT JOIN addresses ON users.id = addresses.user_id
 ORDER BY users.name
