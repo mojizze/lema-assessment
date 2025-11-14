@@ -15,3 +15,9 @@ export const selectCountOfUsersTemplate = `
 SELECT COUNT(*) as count
 FROM users
 `;
+
+export const selectUserByIdTemplate = `
+SELECT id
+FROM users
+WHERE id = ?
+`;

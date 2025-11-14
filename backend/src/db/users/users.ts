@@ -3,6 +3,7 @@ import { connection } from "../connection";
 import {
   selectCountOfUsersTemplate,
   selectUsersTemplate,
+  selectUserByIdTemplate,
 } from "./query-templates";
 import { User } from "./types";
 
@@ -32,6 +33,20 @@ export const getUsers = (
           reject(error);
         }
         resolve(results);
+      }
+    );
+  });
+
+export const getUserById = (id: string): Promise<{ id: string } | undefined> =>
+  new Promise((resolve, reject) => {
+    connection.get<{ id: string }>(
+      selectUserByIdTemplate,
+      [id],
+      (error, result) => {
+        if (error) {
+          reject(error);
+        }
+        resolve(result);
       }
     );
   });

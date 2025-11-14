@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
-import { getPosts, deletePost } from "../db/posts/posts";
+import { getPosts, deletePost, createPost } from "../db/posts/posts";
+import { getUserById } from "../db/users/users";
 
 const router = Router();
 
@@ -11,6 +12,53 @@ router.get("/", async (req: Request, res: Response) => {
   }
   const posts = await getPosts(userId);
   res.send(posts);
+});
+
+router.post("/", async (req: Request, res: Response) => {
+  const { userId, title, body } = req.body;
+
+  // Validate required fields
+  if (!userId || !title || !body) {
+    res.status(400).send({
+      error: "Missing required fields",
+      required: ["userId", "title", "body"],
+    });
+    return;
+  }
+
+  // Validate field types and content
+  if (
+    typeof userId !== "string" ||
+    typeof title !== "string" ||
+    typeof body !== "string"
+  ) {
+    res.status(400).send({ error: "All fields must be strings" });
+    return;
+  }
+
+  if (title.trim().length === 0) {
+    res.status(400).send({ error: "Title cannot be empty" });
+    return;
+  }
+
+  if (body.trim().length === 0) {
+    res.status(400).send({ error: "Body cannot be empty" });
+    return;
+  }
+
+  try {
+    // Validate that user exists
+    const user = await getUserById(userId);
+    if (!user) {
+      res.status(404).send({ error: "User not found" });
+      return;
+    }
+
+    const newPost = await createPost(userId, title.trim(), body.trim());
+    res.status(201).send(newPost);
+  } catch (error) {
+    res.status(500).send({ error: "Failed to create post" });
+  }
 });
 
 router.delete("/:id", async (req: Request, res: Response) => {
