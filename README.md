@@ -11,26 +11,6 @@ A full-stack application for managing users and their posts, built with React, T
 - **Type Safety**: Full TypeScript implementation across frontend and backend
 - **Testing**: Comprehensive unit tests for both frontend and backend
 
-## 🛠️ Tech Stack
-
-### Frontend
-
-- **React 19.2.0** - UI library
-- **TypeScript 5.9.3** - Type safety
-- **Vite 7.2.2** - Build tool and dev server
-- **React Router 7.9.6** - Client-side routing
-- **TanStack Query 5.90.9** - Data fetching and caching
-- **Tailwind CSS 4.1.17** - Styling
-- **Vitest** - Unit testing
-
-### Backend
-
-- **Express 4.21.1** - Web framework
-- **TypeScript 5.7.2** - Type safety
-- **SQLite3 5.1.7** - Database
-- **Jest** - Unit testing
-- **Supertest** - API testing
-
 ## Quick Start
 
 ### Prerequisites
