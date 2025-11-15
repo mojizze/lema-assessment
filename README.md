@@ -2,7 +2,7 @@
 
 A full-stack application for managing users and their posts, built with React, TypeScript, and Express.
 
-## 📋 Features
+## Features
 
 - **Users Management**: View paginated list of users with detailed information
 - **Posts Management**: Create, view, and delete user posts
@@ -31,7 +31,7 @@ A full-stack application for managing users and their posts, built with React, T
 - **Jest** - Unit testing
 - **Supertest** - API testing
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -134,43 +134,7 @@ VITE_API_BASE_URL=http://localhost:3001
 
 For production, update the API URL accordingly.
 
-## 📁 Project Structure
-
-```
-lema/
-├── backend/                    # Backend application
-│   ├── src/
-│   │   ├── controllers/       # Business logic
-│   │   ├── middleware/        # Express middleware
-│   │   ├── routes/           # API routes
-│   │   ├── db/               # Database operations
-│   │   ├── test/             # Test setup
-│   │   └── index.ts          # Entry point
-│   ├── config/               # Configuration files
-│   ├── jest.config.js        # Jest configuration
-│   ├── tsconfig.json         # TypeScript config
-│   └── package.json
-│
-├── frontend/                  # Frontend application
-│   ├── src/
-│   │   ├── components/       # Reusable components
-│   │   ├── pages/            # Page components
-│   │   ├── hooks/            # Custom React hooks
-│   │   ├── services/         # API services
-│   │   ├── types/            # TypeScript types
-│   │   ├── config/           # App configuration
-│   │   ├── test/             # Test setup
-│   │   ├── App.tsx           # Root component
-│   │   └── main.tsx          # Entry point
-│   ├── vitest.config.ts      # Vitest configuration
-│   ├── vite.config.ts        # Vite configuration
-│   ├── tailwind.config.js    # Tailwind config
-│   └── package.json
-│
-└── README.md                  # This file
-```
-
-## 🧪 Testing
+## Testing
 
 ### Backend Tests
 
@@ -179,8 +143,6 @@ Located in `backend/src/routes/posts.test.ts`
 ```bash
 cd backend
 npm test                    # Run all tests
-npm run test:watch         # Run tests in watch mode
-npm run test:coverage      # Run tests with coverage report
 ```
 
 **Test Coverage:**
@@ -196,8 +158,6 @@ Located in `frontend/src/` with `.test.tsx` extension
 ```bash
 cd frontend
 npm test                    # Run all tests
-npm run test:watch         # Run tests in watch mode
-npm run test:coverage      # Run tests with coverage report
 ```
 
 **Test Coverage:**
@@ -207,74 +167,7 @@ npm run test:coverage      # Run tests with coverage report
 - Data display states
 - User interactions
 
-## 🏗️ Architecture
-
-### Backend Architecture
-
-The backend follows a clean architecture pattern with separation of concerns:
-
-- **Routes**: Thin layer defining API endpoints
-- **Controllers**: Business logic and request handling
-- **Middleware**: Error handling and async wrappers
-- **Database**: Data access layer
-
-See `backend/ARCHITECTURE.md` for detailed documentation.
-
-### Frontend Architecture
-
-The frontend uses modern React patterns:
-
-- **Custom Hooks**: Encapsulate business logic (`usePosts`, `useUsers`, `usePagination`)
-- **Reusable Components**: Modular UI components
-- **Services Layer**: API communication
-- **Type Safety**: Full TypeScript coverage
-
-## 📡 API Endpoints
-
-### Users
-
-- `GET /users` - Get paginated users list
-  - Query params: `pageNumber`, `pageSize`
-- `GET /users/count` - Get total user count
-
-### Posts
-
-- `GET /posts` - Get posts by user ID
-  - Query params: `userId`
-- `POST /posts` - Create a new post
-  - Body: `{ userId, title, body }`
-- `DELETE /posts/:id` - Delete a post
-
-## 🎨 Features Overview
-
-### Users Table
-
-- Pagination with 4 users per page
-- Formatted address display
-- Click to view user posts
-- Clean, modern design with Inter font
-
-### User Posts
-
-- Grid layout of post cards
-- Create new posts with modal interface
-- Delete posts with optimistic updates
-- Breadcrumb navigation
-- No data state handling
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the ISC License.
-
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Backend won't start
 
@@ -293,3 +186,10 @@ This project is licensed under the ISC License.
 - Clear test cache: `npm test -- --clearCache`
 - Reinstall dependencies: `rm -rf node_modules && npm install`
 - Check Node.js version compatibility
+
+## Viewing the application
+
+The application is hosted on [render.com](https://render.com/) and the output can be access using the URLs below;
+
+- Frontend: https://lema-frontend-ve0v.onrender.com/
+- Backend: https://lema-assessment-tfjh.onrender.com/
