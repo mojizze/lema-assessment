@@ -2,11 +2,11 @@ import express, { Application } from "express";
 import config from "config";
 import postsRouter from "./routes/posts";
 import usersRouter from "./routes/users";
-const port = config.get("port") as number;
+import { errorHandler } from "./middleware/errorHandler";
 
+const port = config.get("port") as number;
 const app: Application = express();
 
-// Parse JSON request bodies
 app.use(express.json());
 
 app.use((req, res, next) => {
@@ -19,8 +19,11 @@ app.use((req, res, next) => {
   next();
 });
 
+// Routes
 app.use("/posts", postsRouter);
 app.use("/users", usersRouter);
+
+app.use(errorHandler);
 
 app.listen(port, () => {
   console.log(`API server is running on port ${port}`);
