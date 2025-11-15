@@ -1,7 +1,5 @@
 import type { Post } from "../types/post";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:3001";
+import { API_BASE_URL } from "../config/api";
 
 export const fetchPostsByUserId = async (userId: string): Promise<Post[]> => {
   const response = await fetch(`${API_BASE_URL}/posts?userId=${userId}`);
