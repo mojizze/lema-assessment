@@ -1,111 +1,295 @@
-# Web Developer Assignment
+# Users & Posts Management Application
 
-This full-stack assignment involves building a user management system where developers must extend a Node.js/SQLite backend for user and post operations, and create a React/TypeScript frontend that displays user data in a paginated table and allows for post management, all while following provided design specifications.
+A full-stack application for managing users and their posts, built with React, TypeScript, and Express.
 
+## 📋 Features
 
-## Backend
+- **Users Management**: View paginated list of users with detailed information
+- **Posts Management**: Create, view, and delete user posts
+- **Responsive Design**: Modern UI with Tailwind CSS and Inter font
+- **Optimistic Updates**: Instant UI feedback for delete operations
+- **Type Safety**: Full TypeScript implementation across frontend and backend
+- **Testing**: Comprehensive unit tests for both frontend and backend
 
-### Provided Backend
+## 🛠️ Tech Stack
 
-A Node server written in TypeScript is provided.
-The server utilizes an SQLite database (data.db) containing all relevant data, including users posts and addresses.
-The server exposes several partial RESTful API endpoints:
+### Frontend
 
-User Endpoints:
-- `GET /users` -  Returns a list of users with pagination support. (e.g., /users?pageNumber=0&pageSize=10).
-- `GET /users/count` - Returns the total number of users.
-Post Endpoint:
-- `GET /posts` - Returns posts filtered by a specific user ID, using the userId query parameter (e.g., /posts?userId={userId}).
+- **React 19.2.0** - UI library
+- **TypeScript 5.9.3** - Type safety
+- **Vite 7.2.2** - Build tool and dev server
+- **React Router 7.9.6** - Client-side routing
+- **TanStack Query 5.90.9** - Data fetching and caching
+- **Tailwind CSS 4.1.17** - Styling
+- **Vitest** - Unit testing
 
-### Backend Requirements
+### Backend
 
-You are required to implement the following backend functionalities:
+- **Express 4.21.1** - Web framework
+- **TypeScript 5.7.2** - Type safety
+- **SQLite3 5.1.7** - Database
+- **Jest** - Unit testing
+- **Supertest** - API testing
 
-- **Address to User**
-  - Extend the existing user-related endpoints to include address (metadata associated with the user).
-  - Query the address from the database and include them in the user response.
-  - Ensure the address are properly validated and formatted before returning to the frontend.
-- **Post Deletion**
-  - Create an endpoint to delete a post by its ID.
-  - Remove the post from the database upon successful deletion.
-  - Return appropriate HTTP status codes and messages.
-- **Add a New Post**
-  - Create an endpoint to add a new post for a user, accepting **Title**, **Body**, and **User ID**.
-  - Validate input data and handle errors.
-  - Save the new post to the database upon success.
+## 🚀 Quick Start
 
-## Front-End
+### Prerequisites
 
-### General Requirements
+- Node.js (v18 or higher recommended)
+- npm or yarn
 
-- Implement the web UI using **TypeScript**, **React**, **React Query**, and **Tailwind CSS**.
-- Follow the **Tailwind** and **shadcn/ui** design tokens (defined in Figma) for consistent styling.
-- Follow the **Figma design** provided in the Resources section.
-- Ensure **graceful handling of API errors** or unexpected data from the backend.
-- Components and pages should have **error and loading states**.
-- Emphasize **code reusability** and **separation of concerns** in your components.
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <repository-url>
+   cd lema
+   ```
+
+2. **Install dependencies for both apps**
+
+   ```bash
+   # Install backend dependencies
+   cd backend
+   npm install
+
+   # Install frontend dependencies
+   cd ../frontend
+   npm install
+   ```
+
+### Running the Applications
+
+#### Backend Server
+
+```bash
+cd backend
+
+# Development mode (with hot reload)
+npm run dev
+
+# Production mode
+npm run build
+npm start
+
+# Run tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+```
+
+The backend server will start on **http://localhost:3001**
+
+#### Frontend Application
+
+```bash
+cd frontend
+
+# Development mode
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Run tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+```
+
+The frontend app will start on **http://localhost:5173**
+
+## ⚙️ Configuration
+
+### Backend Configuration
+
+Configuration files are located in `backend/config/`:
+
+- `default.json` - Default configuration
+- `test.json` - Test environment configuration
+
+Example configuration:
+
+```json
+{
+  "port": 3001,
+  "dbPath": "./database.sqlite"
+}
+```
+
+### Frontend Configuration
+
+Create a `.env` file in the `frontend/` directory (use `.env.example` as template):
+
+```bash
+# API Configuration
+VITE_API_BASE_URL=http://localhost:3001
+```
+
+For production, update the API URL accordingly.
+
+## 📁 Project Structure
+
+```
+lema/
+├── backend/                    # Backend application
+│   ├── src/
+│   │   ├── controllers/       # Business logic
+│   │   ├── middleware/        # Express middleware
+│   │   ├── routes/           # API routes
+│   │   ├── db/               # Database operations
+│   │   ├── test/             # Test setup
+│   │   └── index.ts          # Entry point
+│   ├── config/               # Configuration files
+│   ├── jest.config.js        # Jest configuration
+│   ├── tsconfig.json         # TypeScript config
+│   └── package.json
+│
+├── frontend/                  # Frontend application
+│   ├── src/
+│   │   ├── components/       # Reusable components
+│   │   ├── pages/            # Page components
+│   │   ├── hooks/            # Custom React hooks
+│   │   ├── services/         # API services
+│   │   ├── types/            # TypeScript types
+│   │   ├── config/           # App configuration
+│   │   ├── test/             # Test setup
+│   │   ├── App.tsx           # Root component
+│   │   └── main.tsx          # Entry point
+│   ├── vitest.config.ts      # Vitest configuration
+│   ├── vite.config.ts        # Vite configuration
+│   ├── tailwind.config.js    # Tailwind config
+│   └── package.json
+│
+└── README.md                  # This file
+```
+
+## 🧪 Testing
+
+### Backend Tests
+
+Located in `backend/src/routes/posts.test.ts`
+
+```bash
+cd backend
+npm test                    # Run all tests
+npm run test:watch         # Run tests in watch mode
+npm run test:coverage      # Run tests with coverage report
+```
+
+**Test Coverage:**
+
+- DELETE endpoint validation and success scenarios
+- Error handling for database failures
+- Various post ID formats (numeric, UUID, special characters)
+
+### Frontend Tests
+
+Located in `frontend/src/` with `.test.tsx` extension
+
+```bash
+cd frontend
+npm test                    # Run all tests
+npm run test:watch         # Run tests in watch mode
+npm run test:coverage      # Run tests with coverage report
+```
+
+**Test Coverage:**
+
+- Component loading states
+- Error states
+- Data display states
+- User interactions
+
+## 🏗️ Architecture
+
+### Backend Architecture
+
+The backend follows a clean architecture pattern with separation of concerns:
+
+- **Routes**: Thin layer defining API endpoints
+- **Controllers**: Business logic and request handling
+- **Middleware**: Error handling and async wrappers
+- **Database**: Data access layer
+
+See `backend/ARCHITECTURE.md` for detailed documentation.
+
+### Frontend Architecture
+
+The frontend uses modern React patterns:
+
+- **Custom Hooks**: Encapsulate business logic (`usePosts`, `useUsers`, `usePagination`)
+- **Reusable Components**: Modular UI components
+- **Services Layer**: API communication
+- **Type Safety**: Full TypeScript coverage
+
+## 📡 API Endpoints
+
+### Users
+
+- `GET /users` - Get paginated users list
+  - Query params: `pageNumber`, `pageSize`
+- `GET /users/count` - Get total user count
+
+### Posts
+
+- `GET /posts` - Get posts by user ID
+  - Query params: `userId`
+- `POST /posts` - Create a new post
+  - Body: `{ userId, title, body }`
+- `DELETE /posts/:id` - Delete a post
+
+## 🎨 Features Overview
 
 ### Users Table
 
-- Set up an internal API that fetches a list of users from your backend API, using the pagination.
-- Display the users in an organized table with the following features:
-  - **Pagination**: Show 4 users per page.
-  - **User Details**:
-    - Full Name
-    - Email Address
-    - Address formatted as "street, state, city, zipcode". Keep the address column at 392px width and use ellipsis (...) for any overflow.
+- Pagination with 4 users per page
+- Formatted address display
+- Click to view user posts
+- Clean, modern design with Inter font
 
 ### User Posts
 
-- When clicking on a user row, navigate to a new page that displays a list of the user's posts.
-- Fetch the user's posts from your backend API.
-- The page should include:
-  - A header with a summary of the user and the number of posts.
-  - A list of all posts (**no pagination required**).
-  - Each post should display:
-    - **Title**
-    - **Body**
-    - A **Delete** icon.
-      - Clicking the Delete icon should delete the post via your backend API and update the UI accordingly.
-  - An option to **add a new post**:
-    - Include a button that opens a form to create a new post with **Title** and **Body** fields.
-    - Upon submission, the new post should be saved via your backend API and appear in the list of posts without requiring a page refresh.
-- Ensure the design is intuitive and posts are easily readable by closely following the provided Figma design.
+- Grid layout of post cards
+- Create new posts with modal interface
+- Delete posts with optimistic updates
+- Breadcrumb navigation
+- No data state handling
 
-## Guidelines
+## 🤝 Contributing
 
-1. **State Management with React Query**
-   - Use React Query to manage server state.
-   - Ensure efficient data fetching, caching, and synchronization with the backend.
-   - Utilize React Query's features to handle loading and error states.
-2. **Code Reusability and Separation**
-   - Structure your components to promote reusability and maintainability.
-   - Abstract shared logic into custom hooks or utility functions where appropriate.
-   - Follow best practices for component composition and props management.
-3. **Responsiveness**
-   - Ensure the application is responsive and functions well on various screen sizes and devices.
-   - Use Tailwind CSS utilities to create responsive layouts.
-4. **Error Handling**
-   - Implement robust error handling for API requests and unexpected data.
-   - Provide meaningful feedback to the user in case of errors.
-   - Use try-catch blocks and handle promise rejections appropriately in your backend.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## Resources
+## 📝 License
 
-- **Backend Server**: A partially implemented Node server in TypeScript will be provided. You are expected to complete the specified backend functionalities.
-- **SQLite Database**: The backend uses the `data.db` SQLite database, which contains all necessary data.
-- **Figma Design**: Follow the design specifications outlined in the provided Figma file.
-  [Figma Design for Web UI](https://www.figma.com/design/Wkbz27sGWBOFMDocOck4mm/Full-Stack-Developer-Assignment?node-id=0-1&node-type=canvas&t=zK4X8qKaPmxu84XZ-0)
+This project is licensed under the ISC License.
 
-## Deliverables
+## 🐛 Troubleshooting
 
-- A full-stack application that meets the above requirements.
-- Source code organized and documented for readability.
-- Completed backend functionalities as specified.
-- At least one unit test demonstrating testing of a component or functionality.
-- Instructions on how to run the application locally, including setting up the backend and frontend.
+### Backend won't start
 
-## Submission Instructions
+- Check if port 3001 is already in use
+- Verify all dependencies are installed (`npm install`)
+- Check database file permissions
 
-- **Code Repository**: Provide access to your code via a Git repository (e.g., GitHub, GitLab).
-- **Readme File**: Include a `README.md` file with instructions on how to install dependencies, set up the database, run migrations (if any), and start both the backend and frontend servers.
+### Frontend can't connect to backend
+
+- Ensure backend is running on port 3001
+- Check `VITE_API_BASE_URL` in `.env` file
+- Verify CORS settings in backend
+
+### Tests failing
+
+- Clear test cache: `npm test -- --clearCache`
+- Reinstall dependencies: `rm -rf node_modules && npm install`
+- Check Node.js version compatibility
