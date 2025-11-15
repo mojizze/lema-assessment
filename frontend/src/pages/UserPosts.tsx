@@ -23,10 +23,6 @@ const UserPosts = () => {
     setIsModalOpen(false);
   };
 
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
-
   if (!user) {
     return <ErrorMessage message="User data not found" />;
   }
@@ -44,13 +40,19 @@ const UserPosts = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <NewPostCard onClick={() => setIsModalOpen(true)} />
+      {isLoading ? (
+        <div className="flex items-center justify-center">
+          <LoadingSpinner />
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <NewPostCard onClick={() => setIsModalOpen(true)} />
 
-        {posts?.map((post) => (
-          <PostCard key={post.id} post={post} onDelete={deletePost} />
-        ))}
-      </div>
+          {posts?.map((post) => (
+            <PostCard key={post.id} post={post} onDelete={deletePost} />
+          ))}
+        </div>
+      )}
 
       <CreatePostModal
         isOpen={isModalOpen}

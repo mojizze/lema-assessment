@@ -18,7 +18,7 @@ const PostCard = ({ post, onDelete }: PostCardProps) => {
       </button>
 
       <h3 className="text-xl font-semibold mb-4 pr-8">{post.title}</h3>
-      <p className="text-gray-600 text-sm line-clamp-6 grow">{post.body}</p>
+      <p className="text-gray-600 text-sm grow">{post.body}</p>
     </div>
   );
 };

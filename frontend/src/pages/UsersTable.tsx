@@ -72,8 +72,7 @@ const UsersTable = () => {
                     {user.email}
                   </td>
                   <td
-                    className="px-6 py-4 text-base text-gray-900 truncate"
-                    style={{ maxWidth: "392px" }}
+                    className="px-6 py-4 text-base text-gray-900 truncate sm:max-w-[302px] md:w-[392px]"
                     title={user.address}
                   >
                     {user.address}
