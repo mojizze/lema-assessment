@@ -14,7 +14,35 @@ export const usePosts = (userId: string | undefined) => {
   const createPostMutation = useMutation({
     mutationFn: (data: { title: string; body: string }) =>
       createPost(userId!, data.title, data.body),
-    onSuccess: () => {
+    onMutate: async (data) => {
+      await queryClient.cancelQueries({ queryKey: ["posts", userId] });
+
+      const previousPosts = queryClient.getQueryData<Post[]>(["posts", userId]);
+
+      const optimisticPost: Post = {
+        id: Date.now(),
+        user_id: parseInt(userId!),
+        title: data.title,
+        body: data.body,
+        created_at: new Date().toISOString(),
+      };
+
+      queryClient.setQueryData<Post[]>(["posts", userId], (old) =>
+        old ? [optimisticPost, ...old] : [optimisticPost]
+      );
+
+      return { previousPosts };
+    },
+    onSuccess: (newPost) => {
+      queryClient.setQueryData<Post[]>(["posts", userId], (old) => {
+        if (!old) return [newPost];
+        return [newPost, ...old.filter((post) => post.id !== newPost.id)];
+      });
+    },
+    onError: (_err, _data, context) => {
+      queryClient.setQueryData(["posts", userId], context?.previousPosts);
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["posts", userId] });
     },
   });
