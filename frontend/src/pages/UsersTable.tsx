@@ -25,7 +25,7 @@ const UsersTable = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-5xl font-bold mb-8">Users</h1>
+      <h1 className="text-5xl font-semibold mb-8">Users</h1>
 
       <div className="overflow-x-auto bg-white rounded-lg border border-gray-200">
         {isLoading ? (

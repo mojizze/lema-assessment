@@ -34,7 +34,7 @@ const UserPosts = () => {
       />
 
       <div className="mb-8">
-        <h1 className="text-5xl font-bold mb-2">{user.name}</h1>
+        <h1 className="text-5xl font-semibold mb-2">{user.name}</h1>
         <p className="text-gray-500">
           {user.email} • {posts?.length || 0} Posts
         </p>
